@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  # MongoDB
+  mongodb:
+    image: mongo:7
+    container_name: perf-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: performance_test
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - perf-network
+
+  # PostgreSQL
+  postgres:
+    image: postgres:16
+    container_name: perf-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: performance_test
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - perf-network
+
+  # OpenSearch
+  opensearch:
+    image: opensearchproject/opensearch:2.11.1
+    container_name: perf-opensearch
+    ports:
+      - "9200:9200"
+      - "9600:9600"
+    environment:
+      - discovery.type=single-node
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+      - DISABLE_SECURITY_PLUGIN=true
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=Admin@123
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+    networks:
+      - perf-network
+
+  # Memcached
+  memcached:
+    image: memcached:1.6-alpine
+    container_name: perf-memcached
+    ports:
+      - "11211:11211"
+    command: memcached -m 64
+    networks:
+      - perf-network
+
+volumes:
+  mongodb_data:
+  postgres_data:
+  opensearch_data:
+
+networks:
+  perf-network:
+    driver: bridge

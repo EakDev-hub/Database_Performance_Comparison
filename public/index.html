@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Performance Comparison</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔥 Database Performance Comparison</h1>
+            <p>Compare MongoDB, PostgreSQL, OpenSearch, and Memcache</p>
+        </header>
+
+        <!-- Health Status -->
+        <section class="health-section">
+            <h2>Connection Status</h2>
+            <div class="health-grid" id="healthStatus">
+                <div class="health-card">
+                    <h3>MongoDB</h3>
+                    <div class="status-dot" id="mongo-status"></div>
+                    <span id="mongo-text">Checking...</span>
+                </div>
+                <div class="health-card">
+                    <h3>PostgreSQL</h3>
+                    <div class="status-dot" id="postgres-status"></div>
+                    <span id="postgres-text">Checking...</span>
+                </div>
+                <div class="health-card">
+                    <h3>OpenSearch</h3>
+                    <div class="status-dot" id="opensearch-status"></div>
+                    <span id="opensearch-text">Checking...</span>
+                </div>
+                <div class="health-card">
+                    <h3>Memcache</h3>
+                    <div class="status-dot" id="memcache-status"></div>
+                    <span id="memcache-text">Checking...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Test -->
+        <section class="test-section">
+            <h2>Quick Performance Test</h2>
+            <button onclick="runQuickTest()" class="btn btn-primary">Run Quick Test</button>
+            <div id="quickTestResult" class="result-box"></div>
+        </section>
+
+        <!-- Benchmark -->
+        <section class="benchmark-section">
+            <h2>Comprehensive Benchmark</h2>
+            <div class="benchmark-controls">
+                <label for="operations">Number of Operations:</label>
+                <input type="number" id="operations" value="100" min="10" max="1000">
+                <button onclick="runBenchmark()" class="btn btn-success">Run Benchmark</button>
+            </div>
+            <div id="benchmarkResult" class="result-box"></div>
+        </section>
+
+        <!-- CRUD Operations -->
+        <section class="crud-section">
+            <h2>Test CRUD Operations</h2>
+            <div class="crud-controls">
+                <select id="database">
+                    <option value="mongodb">MongoDB</option>
+                    <option value="postgres">PostgreSQL</option>
+                    <option value="opensearch">OpenSearch</option>
+                    <option value="memcache">Memcache</option>
+                </select>
+
+                <div class="form-group">
+                    <input type="text" id="userName" placeholder="Name" required>
+                    <input type="email" id="userEmail" placeholder="Email" required>
+                    <input type="number" id="userAge" placeholder="Age" required>
+                    <input type="text" id="userId" placeholder="ID (for memcache/update/delete)">
+                </div>
+
+                <div class="button-group">
+                    <button onclick="createUser()" class="btn btn-primary">Create</button>
+                    <button onclick="getUsers()" class="btn btn-info">Get All</button>
+                    <button onclick="searchUsers()" class="btn btn-warning">Search</button>
+                </div>
+            </div>
+            <div id="crudResult" class="result-box"></div>
+        </section>
+
+        <!-- Comparison Chart -->
+        <section class="chart-section">
+            <h2>Performance Comparison</h2>
+            <div id="chartContainer">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </section>
+
+        <footer>
+            <p>Database Performance Comparison Tool - Built with Node.js</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
